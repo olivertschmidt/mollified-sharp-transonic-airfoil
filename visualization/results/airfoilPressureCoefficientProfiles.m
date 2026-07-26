@@ -1,0 +1,9 @@
+function [x_wall_profile, y_wall_profile, cp_ref_wall, cp_pred_wall, cp_tilde_wall] = ...
+        airfoilPressureCoefficientProfiles( ...
+        model, reference_p, predicted_p, predicted_p_tilde, reference_mach, prediction_mach)
+    [x_wall_profile, y_wall_profile, p_ref_wall, p_pred_wall, p_tilde_wall] = ...
+        airfoilPressureProfiles(model, reference_p, predicted_p, predicted_p_tilde);
+    cp_ref_wall = pressureToPressureCoefficient(model, p_ref_wall, reference_mach);
+    cp_pred_wall = pressureToPressureCoefficient(model, p_pred_wall, prediction_mach);
+    cp_tilde_wall = pressureToPressureCoefficient(model, p_tilde_wall, prediction_mach);
+end

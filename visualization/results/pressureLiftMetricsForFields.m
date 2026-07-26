@@ -1,0 +1,19 @@
+function [ref_metrics, pred_metrics, cp_mae] = pressureLiftMetricsForFields( ...
+        model, reference, reference_p, predicted_p, predicted_p_tilde)
+    ref_metrics = emptyPressureIntegralMetrics();
+    pred_metrics = emptyPressureIntegralMetrics();
+    cp_mae = NaN;
+    [x_wall_profile, y_wall_profile, cp_ref_wall, cp_pred_wall, ~] = ...
+        airfoilPressureCoefficientProfiles( ...
+            model, reference_p, predicted_p, predicted_p_tilde, ...
+            reference.mach, reference.mach);
+    if isempty(x_wall_profile)
+        return;
+    end
+
+    ref_metrics = pressureIntegralMetrics( ...
+        x_wall_profile, y_wall_profile, cp_ref_wall, reference.alpha);
+    pred_metrics = pressureIntegralMetrics( ...
+        x_wall_profile, y_wall_profile, cp_pred_wall, reference.alpha);
+    cp_mae = mean(abs(cp_pred_wall - cp_ref_wall), "omitnan");
+end

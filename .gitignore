@@ -1,0 +1,30 @@
+# MATLAB data and generated results
+/data/
+/cache/
+/output/
+*.mat
+*.fig
+*.png
+*.pdf
+*.csv
+
+# Download and conversion artifacts
+*.zip
+*.partial
+*.npy
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+
+# MATLAB temporary files
+*.asv
+*.m~
+slprj/
+*.mlx.autosave
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

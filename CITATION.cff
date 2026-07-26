@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Mollified–Sharp Decomposition for Transonic Airfoil Flows"
+authors:
+  - family-names: Schmidt
+    given-names: Oliver T.
+    orcid: "https://orcid.org/0000-0002-7097-0235"
+    affiliation: "University of California San Diego"
+version: 1.0.0
+date-released: 2026-07-26
+repository-code: "https://github.com/olivertschmidt/mollified-sharp-transonic-airfoil"
+url: "https://github.com/olivertschmidt/mollified-sharp-transonic-airfoil"
+license: BSD-3-Clause

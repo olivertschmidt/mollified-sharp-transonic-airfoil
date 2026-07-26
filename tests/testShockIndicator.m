@@ -1,0 +1,29 @@
+function testShockIndicator()
+%TESTSHOCKINDICATOR Check compression selection and reflection invariance.
+
+x = linspace(-1, 1, 101);
+y = linspace(-1, 1, 91);
+[X, Y] = ndgrid(x, y);
+dx = x(2) - x(1);
+dy = y(2) - y(1);
+M = 1.2 * ones(size(X));
+
+compression_x = computeShockIndicatorScore( ...
+    X, M, ones(size(X)), zeros(size(X)), dx, dy, false(size(X)), ...
+    0.99, 0.5, 1e-10);
+expansion_x = computeShockIndicatorScore( ...
+    -X, M, ones(size(X)), zeros(size(X)), dx, dy, false(size(X)), ...
+    0.99, 0.5, 1e-10);
+assert(all(compression_x(:) > 0));
+assert(max(abs(expansion_x(:))) == 0);
+
+compression_y = computeShockIndicatorScore( ...
+    Y, M, zeros(size(X)), ones(size(X)), dx, dy, false(size(X)), ...
+    0.99, 0.5, 1e-10);
+reflected = computeShockIndicatorScore( ...
+    -Y, M, zeros(size(X)), -ones(size(X)), dx, dy, false(size(X)), ...
+    0.99, 0.5, 1e-10);
+relative_difference = norm(compression_y(:) - reflected(:)) / ...
+    norm(compression_y(:));
+assert(relative_difference < 1e-12);
+end
