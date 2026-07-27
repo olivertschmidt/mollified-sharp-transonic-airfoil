@@ -4,7 +4,7 @@ function [model, results, artifacts] = trainRAE2822Model(options)
 % The directional shock indicator is u dot grad(p), implemented in
 % computeShockIndicatorScore.m.
 
-project_directory = fileparts(mfilename("fullpath"));
+project_directory = fileparts(fileparts(mfilename("fullpath")));
 addpath(genpath(fullfile(project_directory, "src")));
 addpath(genpath(fullfile(project_directory, "visualization")));
 

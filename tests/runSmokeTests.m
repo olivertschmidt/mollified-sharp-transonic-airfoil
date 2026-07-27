@@ -3,7 +3,6 @@ function runSmokeTests()
 
 test_directory = fileparts(mfilename("fullpath"));
 project_directory = fileparts(test_directory);
-addpath(project_directory);
 addpath(genpath(fullfile(project_directory, "src")));
 addpath(genpath(fullfile(project_directory, "visualization")));
 

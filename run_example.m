@@ -2,14 +2,13 @@
 % This is the intended user entry point. Change the options below and run
 % the script. The numerical implementation is contained in src/, and the
 % interactive and publication plotting routines are in visualization/ and
-% publication_figures/.
+% publication/.
 
 clear
 close all
 clc
 
-project_directory = fileparts(fileparts(mfilename("fullpath")));
-addpath(project_directory);
+project_directory = fileparts(mfilename("fullpath"));
 addpath(genpath(fullfile(project_directory, "src")));
 addpath(genpath(fullfile(project_directory, "visualization")));
 

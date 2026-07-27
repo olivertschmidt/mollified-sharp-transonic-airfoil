@@ -23,10 +23,16 @@ The MATLAB tests do not require the RAE2822 database or network access.
 
 ## Quick start
 
+The repository root contains three runnable entry points:
+
+- `run_example` tries the complete method with reduced settings.
+- `reproduce_publication` rebuilds the reported full-resolution results.
+- `run_tests` runs the offline verification suite.
+
 Clone the repository and run the reduced example:
 
 ```matlab
-run("examples/run_RAE2822_example.m")
+run_example
 ```
 
 The example uses a \(45\times45\) Cartesian grid, 60 training cases, and 12
@@ -36,6 +42,7 @@ not the settings used for the publication results.
 For programmatic use:
 
 ```matlab
+addpath(genpath("src"))
 options = reducedRAE2822Options();
 options.paths.data_root = "/path/to/RAE2822";
 [model, results, artifacts] = trainRAE2822Model(options);
@@ -167,12 +174,14 @@ accounting.
 ## Repository layout
 
 ```text
-src/                  Numerical implementation
-visualization/        Result and diagnostic visualization
-examples/             Reduced RAE2822 example
-tests/                Offline and reduced integration tests
-publication_figures/  Publication figure generators
-tools/                RAE2822 NumPy-to-MAT conversion
+run_example.m          Reduced user example
+reproduce_publication.m  Full publication reproduction
+run_tests.m            Offline MATLAB test suite
+src/                   Model, configuration, and numerical implementation
+visualization/         Result and diagnostic visualization
+publication/           Publication figure generators
+tests/                 Offline and reduced integration tests
+tools/                 RAE2822 NumPy-to-MAT conversion
 ```
 
 Generated data, caches, downloaded archives, converted datasets, figures, and

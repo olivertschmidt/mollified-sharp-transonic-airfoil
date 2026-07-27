@@ -9,8 +9,9 @@ close all
 clc
 
 project_directory = fileparts(mfilename("fullpath"));
-addpath(project_directory);
-addpath(fullfile(project_directory, "publication_figures"));
+addpath(genpath(fullfile(project_directory, "src")));
+addpath(genpath(fullfile(project_directory, "visualization")));
+addpath(fullfile(project_directory, "publication"));
 
 options = publicationOptions();
 options.paths.output_directory = fullfile(project_directory, "output");

@@ -9,7 +9,6 @@ close all
 clc
 
 project_directory = fileparts(fileparts(mfilename("fullpath")));
-addpath(project_directory);
 addpath(genpath(fullfile(project_directory, "src")));
 addpath(genpath(fullfile(project_directory, "visualization")));
 

@@ -1,7 +1,7 @@
 function options = shockMollifiedPODDefaults()
 %SHOCKMOLLIFIEDPODDEFAULTS Default settings for the RAE2822 demonstration.
 %
-% Edit values in run_RAE2822_example.m rather than modifying this function.
+% Edit values in run_example.m rather than modifying this function.
 % The fields are grouped by the scientific operation that uses them.
 
 options = struct();
