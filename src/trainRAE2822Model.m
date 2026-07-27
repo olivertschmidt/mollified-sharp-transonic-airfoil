@@ -5,8 +5,8 @@ function [model, results, artifacts] = trainRAE2822Model(options)
 % computeShockIndicatorScore.m.
 
 project_directory = fileparts(fileparts(mfilename("fullpath")));
-addpath(genpath(fullfile(project_directory, "src")));
-addpath(genpath(fullfile(project_directory, "visualization")));
+addpath(genpath(fullfile(project_directory, "src")), "-begin");
+addpath(genpath(fullfile(project_directory, "visualization")), "-begin");
 
 if nargin < 1 || isempty(options)
     options = shockMollifiedPODDefaults();

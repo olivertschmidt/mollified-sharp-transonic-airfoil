@@ -5,13 +5,15 @@
 % selection logic has changed.
 
 clear
+clear functions %#ok<CLFUNC> Discard functions cached from another checkout.
 close all
 clc
 
 project_directory = fileparts(mfilename("fullpath"));
-addpath(genpath(fullfile(project_directory, "src")));
-addpath(genpath(fullfile(project_directory, "visualization")));
-addpath(fullfile(project_directory, "publication"));
+addpath(genpath(fullfile(project_directory, "src")), "-begin");
+addpath(genpath(fullfile(project_directory, "visualization")), "-begin");
+addpath(fullfile(project_directory, "publication"), "-begin");
+rehash path
 
 options = publicationOptions();
 options.paths.output_directory = fullfile(project_directory, "output");

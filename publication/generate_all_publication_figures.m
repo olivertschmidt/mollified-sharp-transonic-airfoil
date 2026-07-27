@@ -5,18 +5,28 @@ function generate_all_publication_figures(options, reuse_saved_run)
 %   generate_all_publication_figures(options)
 %   generate_all_publication_figures(options, true) % reuse output/publication_run.mat
 
+figure_directory = fileparts(mfilename("fullpath"));
+project_directory = fileparts(figure_directory);
+addpath(genpath(fullfile(project_directory, "src")), "-begin");
+addpath(genpath(fullfile(project_directory, "visualization")), "-begin");
+addpath(figure_directory, "-begin");
+rehash path
+
+summary_file = string(which("summarizePublicationResults"));
+if summary_file == "" || ~startsWith(summary_file, ...
+        string(project_directory) + filesep)
+    error("RAE2822:PublicationPathSetup", ...
+        "Could not resolve summarizePublicationResults from the current " + ...
+        "repository. Resolved file: %s", summary_file);
+end
+summarize_results = @summarizePublicationResults;
+
 if nargin < 1 || isempty(options)
     options = publicationOptions();
 end
 if nargin < 2
     reuse_saved_run = false;
 end
-
-figure_directory = fileparts(mfilename("fullpath"));
-project_directory = fileparts(figure_directory);
-addpath(genpath(fullfile(project_directory, "src")));
-addpath(genpath(fullfile(project_directory, "visualization")));
-addpath(figure_directory);
 
 options.output.open_model_explorer = false;
 options.output.open_decomposition_explorer = false;
@@ -48,12 +58,13 @@ if reuse_saved_run && exist(run_file, "file") == 2
     fprintf("Loading %s\n", run_file);
     load(run_file, "model", "results", "artifacts");
     assertReusablePublicationRun(model, artifacts);
-    summarizePublicationResults(model, results, true);
+    summarize_results(model, results, true);
 else
     [model, results, artifacts] = trainRAE2822Model(options);
-    summary = summarizePublicationResults(model, results, true);
     fprintf("Saving reusable publication data to %s\n", run_file);
-    save(run_file, "model", "results", "artifacts", "summary", "-v7.3");
+    save(run_file, "model", "results", "artifacts", "-v7.3");
+    summary = summarize_results(model, results, true);
+    save(run_file, "summary", "-append");
 end
 
 generate_figure01_decomposition(model, artifacts, figure_output_directory);

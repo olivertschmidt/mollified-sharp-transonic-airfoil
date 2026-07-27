@@ -5,12 +5,14 @@
 % publication/.
 
 clear
+clear functions %#ok<CLFUNC> Discard functions cached from another checkout.
 close all
 clc
 
 project_directory = fileparts(mfilename("fullpath"));
-addpath(genpath(fullfile(project_directory, "src")));
-addpath(genpath(fullfile(project_directory, "visualization")));
+addpath(genpath(fullfile(project_directory, "src")), "-begin");
+addpath(genpath(fullfile(project_directory, "visualization")), "-begin");
+rehash path
 
 % This public example is reduced so a first run completes quickly. Set
 % options.paths.data_root explicitly, set SMPOD_DATA_ROOT, or allow the
