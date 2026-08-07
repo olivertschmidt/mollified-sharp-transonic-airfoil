@@ -1,13 +1,18 @@
-# Mollified–Sharp Decomposition for Transonic Airfoil Flows
+# [JCP reviewer preview] Mollified–Sharp Decomposition for Transonic Airfoil Flows
 
 MATLAB implementation of the mollified–sharp decomposition and parametric
 POD–GPR model for shock-bearing transonic RAE2822 flows. The code trains the
 reduced-order model, predicts pressure fields at unseen operating conditions,
-evaluates pressure and surface-\(C_p\) errors, and generates the figures and
+evaluates pressure and surface-pressure coefficient errors, and generates the figures and
 summary quantities reported in:
 
 > Oliver T. Schmidt, “Mollified–sharp decomposition: a probabilistic
 > regularization of parametric POD for shock-bearing flows.”
+
+## Acknowledgment
+
+This modular implementation was refactored from the author’s original
+research scripts with assistance from OpenAI Codex.
 
 ## Requirements
 
@@ -124,7 +129,7 @@ Run:
 reproduce_publication
 ```
 
-This uses the full \(250\times250\) grid and all retained training and testing
+This uses the full 250 x 250 grid and all retained training and testing
 conditions. It writes the numerical state to `output/publication_run.mat` and
 the generated PNG and FIG files to `output/publication_figures/`.
 
@@ -196,8 +201,3 @@ article DOI will be added when available.
 
 The software is distributed under the BSD 3-Clause License. The RAE2822 data
 remain subject to the CC BY 4.0 license stated in the source Zenodo record.
-
-## Acknowledgment
-
-This modular implementation was refactored from the author’s original
-research scripts with assistance from OpenAI Codex.
